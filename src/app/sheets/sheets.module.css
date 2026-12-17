@@ -1,38 +1,48 @@
 .page {
   display: grid;
-  gap: var(--space-4);
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-2);
   min-height: 100%;
-  padding: var(--space-4);
-  padding-bottom: 56px;
+  padding: var(--space-2) var(--space-4) 56px;
+}
+
+.header,
+.secondaryPanel {
+  font-family: "Noto Sans JP", sans-serif;
 }
 
 .header {
+  position: relative;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: var(--space-4);
+  gap: var(--space-2) var(--space-3);
   flex-wrap: wrap;
 }
 
 .headerText {
-  display: grid;
-  gap: var(--space-2);
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  overflow-wrap: anywhere;
 }
 
 .headerText h1 {
   margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.headerText p {
+  font-size: 0.8125rem;
 }
 
 .headerText p,
 .emptyState,
 .meta {
   color: var(--muted);
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
 }
 
 .secondaryLink {
@@ -190,10 +200,6 @@
 }
 
 @media (max-width: 720px) {
-  .page {
-    padding-inline: var(--space-4);
-  }
-
   .colName {
     min-width: 180px;
     max-width: 220px;
@@ -202,14 +208,6 @@
   .sheetTabs {
     padding-inline: var(--space-4);
   }
-}
-
-.editToolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  flex-wrap: wrap;
 }
 
 .editActions {
@@ -587,11 +585,31 @@
 
 .sheetControls {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: flex-end;
   gap: var(--space-2);
-  flex: 1 1 560px;
   flex-wrap: wrap;
+  margin-left: auto;
+  min-width: 0;
+}
+
+.sheetControls .jumpField {
+  min-width: 0;
+  width: 10rem;
+}
+
+.sheetControls button:not(.textButton),
+.sheetControls .jumpField select {
+  min-width: 0;
+  min-height: var(--row-h-compact);
+  padding-inline: var(--space-3);
+  font-size: 0.875rem;
+}
+
+.sheetControls button[aria-expanded="true"] {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
 }
 
 .searchField,
@@ -623,12 +641,9 @@
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 18%, transparent);
 }
 
-.vendorControl {
-  position: relative;
-}
-
 .vendorPanel {
   position: absolute;
+  top: 100%;
   right: 0;
   z-index: 35;
   display: grid;
@@ -763,15 +778,22 @@
 
 @media (max-width: 720px) {
   .sheetControls {
-    justify-content: stretch;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr));
+    width: 100%;
   }
 
   .searchField,
   .jumpField,
-  .sheetControls > button,
-  .vendorControl,
+  .sheetControls .jumpField,
   .vendorControl > button {
     width: 100%;
+  }
+
+  .sheetControls button:not(.textButton),
+  .sheetControls .jumpField select {
+    min-height: 40px;
+    padding-inline: var(--space-2);
   }
 
   .vendorPanel {
@@ -829,20 +851,9 @@
   background: var(--color-surface);
 }
 
-.secondaryPanel summary {
-  min-height: 32px;
-  display: flex;
-  align-items: center;
-  padding: 0 var(--space-3);
-  color: var(--color-text-sub);
-  font-weight: 700;
-  cursor: pointer;
-}
-
 .secondaryPanelBody {
   display: grid;
   gap: var(--space-3);
-  border-top: 1px solid var(--color-border);
   padding: var(--space-3);
 }
 
