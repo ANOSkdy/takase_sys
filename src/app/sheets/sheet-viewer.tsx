@@ -1276,7 +1276,7 @@ export default function ProductSheetViewer({
                                 <td className={styles.vendorSubCell}>
                                   <button
                                     type="button"
-                                    className={styles.cellButton}
+                                    className={`${styles.cellButton} ${price ? "" : styles.emptyCellButton}`}
                                     onClick={() =>
                                       openVendorPriceModal(row, vendor.vendorName, price)
                                     }
@@ -1288,7 +1288,7 @@ export default function ProductSheetViewer({
                                 <td className={`${styles.priceCell} ${styles.vendorSubCell}`}>
                                   <button
                                     type="button"
-                                    className={`${styles.cellButton} ${styles.priceCellButton}`}
+                                    className={`${styles.cellButton} ${styles.priceCellButton} ${price ? "" : styles.emptyCellButton}`}
                                     onClick={() =>
                                       openVendorPriceModal(row, vendor.vendorName, price)
                                     }

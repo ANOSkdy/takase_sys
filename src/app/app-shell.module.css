@@ -23,36 +23,40 @@
   color: var(--color-text);
   white-space: nowrap;
 }
+/* 画面の切り替えは、ラジオボタンのように1つだけが選ばれた状態の切替ボタンで見せる */
 .nav {
-  display: flex;
+  display: inline-flex;
   align-items: stretch;
-  gap: 2px;
-  height: 100%;
+  height: 32px;
   min-width: 0;
   overflow-x: auto;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-btn);
+  background: var(--color-surface);
 }
 .navLink {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 0 10px;
-  color: var(--color-text-sub);
-  font-weight: 600;
+  padding: 0 14px;
+  color: var(--color-primary);
+  font-weight: 700;
   white-space: nowrap;
-  box-shadow: inset 0 -3px 0 transparent;
+}
+.navLink + .navLink {
+  border-left: 1px solid var(--color-primary);
 }
 .navLink:hover {
-  background: var(--color-row-hover);
-  color: var(--color-text);
+  background: var(--color-primary-soft);
 }
 .navLink[data-active="true"] {
-  color: var(--color-primary);
-  box-shadow: inset 0 -3px 0 var(--color-primary);
+  background: var(--color-primary);
+  color: #fff;
 }
 .navLink:focus-visible,
 .brand:focus-visible {
   outline: 2px solid var(--color-primary);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 .navIcon {
   width: 16px;

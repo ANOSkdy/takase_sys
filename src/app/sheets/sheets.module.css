@@ -272,6 +272,18 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* 未登録セルの「+追加」は、入力済みの日付・価格と見分けられるよう灰色で控えめに */
+.emptyCellButton {
+  color: var(--color-text-faint);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.emptyCellButton:hover,
+.emptyCellButton:focus-visible {
+  color: var(--color-primary);
+}
+
 .errorMessage,
 .successMessage {
   margin: 0;
