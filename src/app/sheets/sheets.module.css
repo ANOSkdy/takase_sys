@@ -95,6 +95,12 @@
   white-space: nowrap;
 }
 
+/* 業者ごとの「最終更新日」「仕切り」列は中身（日付・金額）に合わせて詰め、横に並ぶ業者数を増やす */
+.sheetTable .vendorSubCell {
+  min-width: 96px;
+  max-width: 120px;
+}
+
 .sheetTable th {
   position: sticky;
   top: 0;
@@ -121,7 +127,7 @@
   position: fixed;
   right: 0;
   bottom: 0;
-  left: 208px;
+  left: 0;
   z-index: 45;
   display: flex;
   gap: 1px;
@@ -872,16 +878,6 @@
 .disabledButton {
   opacity: 0.5;
   pointer-events: none;
-}
-
-:global([data-collapsed="true"]) .sheetTabs {
-  left: 52px;
-}
-
-@media (max-width: 767px) {
-  .sheetTabs {
-    left: 0;
-  }
 }
 
 @media (max-width: 720px) {

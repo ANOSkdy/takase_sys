@@ -1179,8 +1179,12 @@ export default function ProductSheetViewer({
                     <tr>
                       {visibleVendors.map((vendor) => (
                         <Fragment key={`${vendor.vendorName}-sub`}>
-                          <th scope="col">最終更新日</th>
-                          <th scope="col">仕切り</th>
+                          <th scope="col" className={styles.vendorSubCell}>
+                            最終更新日
+                          </th>
+                          <th scope="col" className={styles.vendorSubCell}>
+                            仕切り
+                          </th>
                         </Fragment>
                       ))}
                     </tr>
@@ -1253,7 +1257,7 @@ export default function ProductSheetViewer({
 
                             return (
                               <Fragment key={`${row.productId}-${vendor.vendorName}`}>
-                                <td>
+                                <td className={styles.vendorSubCell}>
                                   <button
                                     type="button"
                                     className={styles.cellButton}
@@ -1265,7 +1269,7 @@ export default function ProductSheetViewer({
                                     {dateLabel}
                                   </button>
                                 </td>
-                                <td className={styles.priceCell}>
+                                <td className={`${styles.priceCell} ${styles.vendorSubCell}`}>
                                   <button
                                     type="button"
                                     className={`${styles.cellButton} ${styles.priceCellButton}`}

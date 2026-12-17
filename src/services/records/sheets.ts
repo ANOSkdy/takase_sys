@@ -2,6 +2,7 @@ import "server-only";
 import { z } from "zod";
 import { getSql } from "@/db/client";
 import { toReviewStatus, type ReviewStatus } from "@/domain/review-status";
+import { orderSheetVendorNames } from "@/domain/sheet-vendor-order";
 import { getProductSourceSummaries } from "@/services/products/sources";
 import type { ProductSourceSummary } from "@/services/products/types";
 
@@ -274,9 +275,9 @@ export async function getProductSheetGrid(category: string): Promise<ProductShee
 
   return {
     category,
-    vendors: Array.from(vendorNames)
-      .sort((a, b) => a.localeCompare(b, "ja"))
-      .map((vendorName) => ({ vendorName })),
+    vendors: orderSheetVendorNames(vendorNames, Array.from(rowMap.values())).map((vendorName) => ({
+      vendorName,
+    })),
     rows: Array.from(rowMap.values()),
   };
 }
@@ -402,9 +403,9 @@ export async function searchProductSheetGrid(
   await attachSourceSummaries(rowMap);
   return {
     category: params.category ?? "",
-    vendors: Array.from(vendorNames)
-      .sort((a, b) => a.localeCompare(b, "ja"))
-      .map((vendorName) => ({ vendorName })),
+    vendors: orderSheetVendorNames(vendorNames, Array.from(rowMap.values())).map((vendorName) => ({
+      vendorName,
+    })),
     rows: Array.from(rowMap.values()),
     totalCount: Number(counts[0]?.count ?? 0),
     page: params.page,
