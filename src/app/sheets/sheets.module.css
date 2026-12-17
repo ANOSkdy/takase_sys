@@ -97,8 +97,14 @@
 
 /* 業者ごとの「最終更新日」「仕切り」列は中身（日付・金額）に合わせて詰め、横に並ぶ業者数を増やす */
 .sheetTable .vendorSubCell {
+  width: 96px;
   min-width: 96px;
   max-width: 120px;
+  padding-inline: 4px;
+}
+
+.sheetTable .vendorSubCell .cellButton {
+  min-width: 0;
 }
 
 .sheetTable th {
@@ -888,9 +894,9 @@
 }
 
 .sheetTable .colName {
-  width: 320px;
-  min-width: 240px;
-  max-width: 320px;
+  width: 260px;
+  min-width: 220px;
+  max-width: 260px;
   line-height: 1.45;
   overflow-wrap: anywhere;
   white-space: normal;
@@ -898,9 +904,9 @@
 }
 
 .sheetTable .colSpec {
-  width: 220px;
-  min-width: 180px;
-  max-width: 240px;
+  width: 180px;
+  min-width: 160px;
+  max-width: 200px;
   line-height: 1.45;
   overflow-wrap: anywhere;
   white-space: normal;
