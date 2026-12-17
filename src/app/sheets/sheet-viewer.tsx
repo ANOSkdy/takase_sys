@@ -257,6 +257,7 @@ export default function ProductSheetViewer({
     () => new Set(grid?.vendors.map((vendor) => vendor.vendorName) ?? []),
   );
   const [isVendorPanelOpen, setIsVendorPanelOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [jumpedVendorName, setJumpedVendorName] = useState<string | null>(null);
   const [hasHorizontalOverflow, setHasHorizontalOverflow] = useState(false);
   const topScrollRef = useRef<HTMLDivElement>(null);
@@ -659,24 +660,9 @@ export default function ProductSheetViewer({
               : "カテゴリをシートのように切り替えて、業者別仕切りを横展開で確認します。"}
           </p>
         </div>
-        <div className={styles.actions}>
-          <button
-            type="button"
-            className={styles.primaryButton}
-            onClick={openProductForm}
-            disabled={isCreatingProduct}
-          >
-            商品追加
-          </button>
-        </div>
-      </header>
-
-      {categories.length === 0 || !currentGrid ? (
-        <p className={styles.emptyState}>表示できるカテゴリがまだありません。</p>
-      ) : (
-        <>
-          <div className={styles.editToolbar}>
-            <div className={styles.sheetControls}>
+        <div className={styles.sheetControls}>
+          {categories.length > 0 && currentGrid && (
+            <>
               <div className={styles.vendorControl}>
                 <button
                   type="button"
@@ -715,7 +701,6 @@ export default function ProductSheetViewer({
                 )}
               </div>
               <label className={styles.jumpField}>
-                <span>業者へ移動</span>
                 <select
                   defaultValue=""
                   aria-label="業者へ移動"
@@ -725,7 +710,7 @@ export default function ProductSheetViewer({
                     event.target.value = "";
                   }}
                 >
-                  <option value="">業者を選択</option>
+                  <option value="">業者へ移動</option>
                   {visibleVendors.map((vendor) => (
                     <option key={vendor.vendorName} value={vendor.vendorName}>
                       {vendor.vendorName}
@@ -733,10 +718,41 @@ export default function ProductSheetViewer({
                   ))}
                 </select>
               </label>
-            </div>
-          </div>
-          <details className={styles.secondaryPanel}>
-            <summary>検索・表示条件</summary>
+              <button
+                type="button"
+                className={styles.secondaryButton}
+                aria-expanded={isSearchOpen}
+                aria-controls="sheet-filters"
+                onClick={() => {
+                  setIsVendorPanelOpen(false);
+                  setIsSearchOpen((open) => !open);
+                }}
+              >
+                検索・表示条件
+              </button>
+            </>
+          )}
+          <button
+            type="button"
+            className={styles.primaryButton}
+            onClick={openProductForm}
+            disabled={isCreatingProduct}
+          >
+            商品追加
+          </button>
+        </div>
+      </header>
+
+      {categories.length === 0 || !currentGrid ? (
+        <p className={styles.emptyState}>表示できるカテゴリがまだありません。</p>
+      ) : (
+        <>
+          <section
+            id="sheet-filters"
+            aria-label="検索・表示条件"
+            className={styles.secondaryPanel}
+            hidden={!isSearchOpen}
+          >
             <div className={styles.secondaryPanelBody}>
               <p className={styles.meta}>
                 価格セルまたは日付セルをクリックして追加・編集できます。表示中:{" "}
@@ -797,7 +813,7 @@ export default function ProductSheetViewer({
                   })}
               </div>
             </div>
-          </details>
+          </section>
           {isProductFormOpen && (
             <div className={styles.modalOverlay} role="presentation">
               <section
@@ -1179,8 +1195,12 @@ export default function ProductSheetViewer({
                     <tr>
                       {visibleVendors.map((vendor) => (
                         <Fragment key={`${vendor.vendorName}-sub`}>
-                          <th scope="col">最終更新日</th>
-                          <th scope="col">仕切り</th>
+                          <th scope="col" className={styles.vendorSubCell}>
+                            最終更新日
+                          </th>
+                          <th scope="col" className={styles.vendorSubCell}>
+                            仕切り
+                          </th>
                         </Fragment>
                       ))}
                     </tr>
@@ -1253,10 +1273,10 @@ export default function ProductSheetViewer({
 
                             return (
                               <Fragment key={`${row.productId}-${vendor.vendorName}`}>
-                                <td>
+                                <td className={styles.vendorSubCell}>
                                   <button
                                     type="button"
-                                    className={styles.cellButton}
+                                    className={`${styles.cellButton} ${price ? "" : styles.emptyCellButton}`}
                                     onClick={() =>
                                       openVendorPriceModal(row, vendor.vendorName, price)
                                     }
@@ -1265,10 +1285,10 @@ export default function ProductSheetViewer({
                                     {dateLabel}
                                   </button>
                                 </td>
-                                <td className={styles.priceCell}>
+                                <td className={`${styles.priceCell} ${styles.vendorSubCell}`}>
                                   <button
                                     type="button"
-                                    className={`${styles.cellButton} ${styles.priceCellButton}`}
+                                    className={`${styles.cellButton} ${styles.priceCellButton} ${price ? "" : styles.emptyCellButton}`}
                                     onClick={() =>
                                       openVendorPriceModal(row, vendor.vendorName, price)
                                     }
